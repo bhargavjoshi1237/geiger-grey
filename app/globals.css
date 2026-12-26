@@ -60,3 +60,18 @@
   --zoom-bg: rgba(229, 231, 235, 0.6);
   --notification-dot: #3b82f6;
 }
+
+/* Dark popups share the page surface, like the profile menu; dialogs keep the raised one. */
+.dark
+  :is(
+    [data-slot="popover-content"],
+    [data-slot="dropdown-menu-content"],
+    [data-slot="dropdown-menu-sub-content"],
+    [data-slot="context-menu-content"],
+    [data-slot="context-menu-sub-content"],
+    [data-slot="select-content"],
+    [data-slot="hover-card-content"]
+  ) {
+  --surface-dialog: var(--background);
+  --popover: var(--background);
+}
