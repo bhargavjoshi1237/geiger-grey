@@ -9,7 +9,7 @@ import { useWorkspaceUrl } from "@/lib/hooks/use-workspace-url";
 import { useProject, pickDefaultProjectId } from "@/context/project-context";
 import { LoadingArea, NoProjectsState } from "@/components/internal/workspace/workspace_states";
 
-function ScreenArea({ activeItem, Screen }) {
+function ScreenArea({ tab, activeItem, Screen }) {
   const router = useRouter();
   const { project, projects, loading } = useProject();
 
@@ -23,8 +23,9 @@ function ScreenArea({ activeItem, Screen }) {
   if (projects.length === 0) return <NoProjectsState />;
   if (!project) return <LoadingArea />;
 
+  // Keyed by tab too: tabs change without a new page, and some share a screen.
   return (
-    <div key={project.id} className="h-full">
+    <div key={`${project.id}/${tab}`} className="h-full">
       {Screen ? (
         <Screen />
       ) : (
@@ -50,6 +51,6 @@ export default function ProjectWorkspacePage() {
   };
 
   return (
-    <ScreenArea activeItem={findActiveItem()} Screen={getScreen(currentTab)} />
+    <ScreenArea tab={currentTab} activeItem={findActiveItem()} Screen={getScreen(currentTab)} />
   );
 }

@@ -49,7 +49,13 @@ function SidebarNavSkeleton() {
 }
 
 export function AppSidebar({ activeTab = "Overview", onTabChange = () => {} }) {
-  const { toggleSidebar, state } = useSidebar();
+  const { toggleSidebar, state, setOpenMobile } = useSidebar();
+
+  // The frame stays mounted between tabs, so the phone menu has to be closed here.
+  const openTab = (title) => {
+    setOpenMobile(false);
+    onTabChange(title);
+  };
   const [expandedItems, setExpandedItems] = React.useState({});
   // A section-level tab (e.g. "Knowledge Bases") highlights/expands as its
   // first sub-item ("All Knowledge Bases").
@@ -106,7 +112,7 @@ export function AppSidebar({ activeTab = "Overview", onTabChange = () => {} }) {
                   onToggle={() => toggleExpand(item.title)}
                   activeSubTab={resolvedTab}
                   onClick={(subTitle) =>
-                    onTabChange(
+                    openTab(
                       typeof subTitle === "string" ? subTitle : item.title,
                     )
                   }

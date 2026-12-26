@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { NotificationBell, defaultNavigate } from "@geiger/notify/react";
 import { createClient } from "@/lib/supabase/client";
+import { openPath } from "@/lib/workspace/navigate";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { BASE_PATH } from "@/lib/base_path";
 
@@ -69,7 +70,7 @@ export function NotificationsBell() {
   // Links inside Grey stay client-side; other suite apps load through the shared origin.
   const navigate = (url) => {
     if (BASE_PATH && (url === BASE_PATH || url.startsWith(`${BASE_PATH}/`) || url.startsWith(`${BASE_PATH}?`))) {
-      router.push(url.slice(BASE_PATH.length) || "/");
+      openPath(router, url.slice(BASE_PATH.length) || "/");
     } else {
       defaultNavigate(url);
     }
